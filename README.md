@@ -1,5 +1,12 @@
 # Lab 06: Azure Migration Lab: AWS EC2 to Azure using Azure Migrate
 
+![AWS](https://img.shields.io/badge/AWS-B4590A?style=for-the-badge)
+![Azure](https://img.shields.io/badge/Azure-0B5CAD?style=for-the-badge)
+![Terraform](https://img.shields.io/badge/Terraform-6B46C1?style=for-the-badge)
+![Infrastructure as Code](https://img.shields.io/badge/Infrastructure%20as%20Code-374151?style=for-the-badge)
+![Migration](https://img.shields.io/badge/Migration-1C7A46?style=for-the-badge)
+![Lift and Shift](https://img.shields.io/badge/Lift%20and%20Shift-0F766E?style=for-the-badge)
+
 I moved a running Windows Server from Amazon Web Services (AWS) to Microsoft Azure. After the move, the server had the same name, the same Windows version and the same login. Only the cloud changed.
 
 **Walkthrough video:** coming soon
@@ -19,44 +26,13 @@ I moved a running Windows Server from Amazon Web Services (AWS) to Microsoft Azu
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph AWS["AWS (us-east-2)"]
-        EC2["Source server<br/>Windows Server 2022"]
-    end
-
-    subgraph AZ["Azure (Central US)"]
-        subgraph SRC["Staging: rg-migrate-source-jassiel"]
-            DISC["Discovery appliance<br/>finds and measures the server"]
-            REPL["Replication appliance<br/>receives the disk copy"]
-            PROJ["Azure Migrate project<br/>assessment and tracking"]
-            VAULT["Recovery Services vault<br/>manages replication"]
-        end
-        subgraph TGT["Target: rg-migrate-target-jassiel"]
-            VM["Migrated server<br/>Windows Server 2022"]
-        end
-    end
-
-    DISC -->|"1. Reads server details (port 5985)"| EC2
-    DISC -->|"2. Sends results"| PROJ
-    EC2 -->|"3. Copies the disk (ports 443 and 9443)"| REPL
-    REPL -->|"4. Replicates"| VAULT
-    VAULT -->|"5. Creates the VM at cutover"| VM
-```
+![Architecture diagram: a Windows Server in AWS is discovered by one Azure appliance, copied through a second appliance, and created as a VM in the target resource group](images/architecture.png)
 
 **How to read it:** the discovery appliance looks at the AWS server and reports what it finds. The replication appliance receives a copy of the server's disk. At cutover, Azure creates a new VM from that copy.
 
 ## How the Migration Works
 
-```mermaid
-flowchart LR
-    A["Deploy<br/>both clouds"] --> B["Discover<br/>the server"]
-    B --> C["Assess<br/>size and cost"]
-    C --> D["Replicate<br/>the disk"]
-    D --> E["Test<br/>a practice copy"]
-    E --> F["Cut over<br/>for real"]
-    F --> G["Verify<br/>it matches"]
-```
+![Flow diagram of the seven steps: deploy, discover, assess, replicate, test, cut over and verify](images/migration-flow.png)
 
 ## What I Did, Step by Step
 
@@ -139,6 +115,7 @@ Some settings in the lab guide no longer worked, so I had to find out why and fi
 ```
 aws-side/        Terraform for the source server in AWS
 azure-side/      Terraform for the Azure network, vault and appliances
+images/          The two diagrams on this page
 .gitignore       Keeps passwords and Terraform state out of GitHub
 README.md        This page
 ```
