@@ -26,13 +26,13 @@ I moved a running Windows Server from Amazon Web Services (AWS) to Microsoft Azu
 
 ## Architecture
 
-![Architecture diagram: a Windows Server in AWS is discovered by one Azure appliance, copied through a second appliance, and created as a VM in the target resource group](images/architecture.png)
+![Architecture diagram: a Windows Server in AWS is discovered by one Azure appliance, copied through a second appliance, and created as a VM in the target resource group](architecture.png)
 
 **How to read it:** the discovery appliance looks at the AWS server and reports what it finds. The replication appliance receives a copy of the server's disk. At cutover, Azure creates a new VM from that copy.
 
 ## How the Migration Works
 
-![Flow diagram of the seven steps: deploy, discover, assess, replicate, test, cut over and verify](images/migration-flow.png)
+![Flow diagram of the seven steps: deploy, discover, assess, replicate, test, cut over and verify](migration-flow.png)
 
 ## What I Did, Step by Step
 
