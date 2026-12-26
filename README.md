@@ -109,4 +109,4 @@ Some settings in the lab guide no longer worked, so I had to find out why and fi
 - **AWS EC2:** hosted the original server
 - **AWS CLI and Azure CLI:** command-line tools for checks and small changes
 - **PowerShell and Remote Desktop:** set up and verified the servers
-- 
+
