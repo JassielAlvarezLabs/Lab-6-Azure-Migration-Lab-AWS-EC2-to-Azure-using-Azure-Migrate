@@ -9,9 +9,9 @@
 
 I moved a running Windows Server from Amazon Web Services (AWS) to Microsoft Azure. After the move, the server had the same name, the same Windows version and the same login. Only the cloud changed.
 
-## Walkthrough video <-- Click Here!
+## Walkthrough video
 
-[![Watch the walkthrough on Loom](https://img.shields.io/badge/Watch%20on%20Loom-5B50D6?style=for-the-badge&logo=loom&logoColor=white)](YOUR_LOOM_LINK)
+[![Watch the walkthrough on Loom](https://img.shields.io/badge/Watch%20on%20Loom-5B50D6?style=for-the-badge&logo=loom&logoColor=white)](YOUR_LOOM_LINK) <-- Click Here!
 
 ## The Lab in One Minute
 
