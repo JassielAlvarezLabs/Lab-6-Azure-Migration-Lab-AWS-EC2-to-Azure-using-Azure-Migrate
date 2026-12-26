@@ -11,7 +11,7 @@ I moved a running Windows Server from Amazon Web Services (AWS) to Microsoft Azu
 
 ## Walkthrough video
 
-[![Watch the walkthrough on Loom](https://img.shields.io/badge/Watch%20on%20Loom-5B50D6?style=for-the-badge&logo=loom&logoColor=white)]((https://www.loom.com/share/10fe11261aa6402398fa4f4e9b2d6171)) <-- Click Here!
+[![Watch the walkthrough on Loom](https://img.shields.io/badge/Watch%20on%20Loom-5B50D6?style=for-the-badge&logo=loom&logoColor=white)](https://www.loom.com/share/10fe11261aa6402398fa4f4e9b2d6171) <-- Click Here!
 
 ## The Lab in One Minute
 
