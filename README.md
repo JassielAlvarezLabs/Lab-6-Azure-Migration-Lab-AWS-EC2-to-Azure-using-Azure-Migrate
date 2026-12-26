@@ -110,16 +110,6 @@ Some settings in the lab guide no longer worked, so I had to find out why and fi
 - **AWS CLI and Azure CLI:** command-line tools for checks and small changes
 - **PowerShell and Remote Desktop:** set up and verified the servers
 
-## Files in This Repo
-
-```
-aws-side/        Terraform for the source server in AWS
-azure-side/      Terraform for the Azure network, vault and appliances
-images/          The two diagrams on this page
-.gitignore       Keeps passwords and Terraform state out of GitHub
-README.md        This page
-```
-
 ## Run It Yourself
 
 You need an AWS account, an Azure subscription, Terraform, the AWS CLI and the Azure CLI.
